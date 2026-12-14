@@ -1,0 +1,100 @@
+:root, body, .stApp, [data-baseweb=popover] {
+  color-scheme: THEME !important;
+  --page:light-dark(#f8f7f2,#0e1918);
+  --ink:light-dark(#102f2c,#f5f3e9);
+  --sub:light-dark(#485d58,#bbcac3);
+  --surface:light-dark(#fffefa,#192a28);
+  --line:light-dark(#d6dcd4,#3c514c);
+  --tint:light-dark(#e8ebe4,#263b37);
+  --accent:light-dark(#006450,#93d7bc);
+}
+[data-testid=stHeader]{display:none}
+.stApp {background:var(--page);color:var(--ink);font-family:"Segoe UI",sans-serif}
+.stMainBlockContainer {max-width:1210px;padding:24px 4% 40px}
+.stApp [data-testid=stVerticalBlock] {gap:14px}
+.brand {display:flex;align-items:center;gap:10px;color:var(--accent);font-weight:750;font-size:19px}
+.brand b {display:flex;gap:3px;align-items:end;transform:skew(-13deg)}
+.brand i {background:currentColor;width:6px;height:12px;border-radius:2px}
+.brand i:nth-child(2){height:19px}.brand i:last-child{height:26px}
+.stApp h1.headline {font:750 clamp(30px,4vw,48px)/1.13 "Segoe UI",sans-serif;letter-spacing:-.04em;padding:2px 0 8px;margin:0;color:var(--ink)}
+.intro {font-size:16px;line-height:1.5;color:var(--sub);margin-bottom:8px}
+.st-key-profile,.stRadio,.stRadio>div,.stRadio [role=radiogroup] {width:100%!important;max-width:none!important}
+.stRadio [role=radiogroup] {display:grid!important;grid-template-columns:1.2fr 1fr 1fr;gap:4px;background:var(--tint);padding:5px;border-radius:13px}
+.stRadio [role=radiogroup] label {justify-content:center;margin:0;padding:9px 0;border-radius:9px}
+.stRadio [role=radiogroup] label>div:first-child {position:absolute;opacity:0}
+.stRadio label:has(input:checked){background:var(--surface);box-shadow:0 2px 5px #102f2c18}
+.stRadio label:has(input:focus-visible) {outline:2px solid var(--accent)}
+.stRadio label p {font-weight:650;text-align:center;color:var(--sub)!important;white-space:nowrap}
+.stRadio label:has(input:checked) p {color:var(--accent)!important}
+.group {font-size:18px;font-weight:700;padding:4px 0 8px;border-bottom:1px solid var(--line);color:var(--ink)}
+.stApp [data-testid=stWidgetLabel] p {color:var(--sub);font-weight:500}
+.stApp .stNumberInput [data-testid=stNumberInputContainer],
+.stApp .stSelectbox [data-baseweb=select]>div {
+  background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:9px;box-shadow:none
+}
+.stApp .stNumberInput [data-baseweb=input],.stApp .stNumberInput [data-baseweb=base-input],
+.stApp .stNumberInput button,.stApp .stNumberInput input,.stApp .stSelectbox svg {
+  background:transparent;color:var(--ink);border:none;box-shadow:none
+}
+.stApp .stNumberInput input::placeholder {color:var(--sub);opacity:.85}
+.stApp .stNumberInput button:hover {background:var(--tint)}
+.stApp .stNumberInput [data-testid=stNumberInputContainer]:focus-within,
+.stApp .stSelectbox [data-baseweb=select]>div:focus-within {border-color:var(--accent)}
+[data-baseweb=popover] [data-baseweb=menu], [data-baseweb=popover] [role=listbox],
+[data-baseweb=popover] [role=option], [data-baseweb=popover] [role=option] * {
+  background:var(--surface)!important;color:var(--ink)!important
+}
+[data-baseweb=popover] [role=option]:is(:hover,[aria-selected=true]),
+[data-baseweb=popover] [role=option]:is(:hover,[aria-selected=true]) * {background:var(--tint)!important}
+.stApp .stExpander details {background:var(--surface);border:1px solid var(--line);overflow:hidden;border-radius:10px}
+.stApp .stExpander details summary {background:var(--surface)!important;padding:12px 16px}
+.stApp .stExpander details summary:hover {background:var(--tint)!important}
+.stApp .stExpander details summary * {color:var(--ink)!important}
+.stApp .stExpander details p {color:var(--sub)}
+.stButton button[kind=primary] {background:#006450;color:white;border:none;border-radius:11px;min-height:46px;margin-top:4px}
+.stButton button[kind=primary]:hover {background:#004c3f}
+.stButton button p {font-size:17px;font-weight:650}
+.forecast {background:#102f2c;color:#d6e6dc;border-radius:24px;overflow:hidden}
+.forecast img {width:100%;display:block}
+.readout {padding:12px 8% 34px;line-height:1.5}
+.readout strong {display:block;color:white;font-size:clamp(25px,2.5vw,34px);letter-spacing:-.035em}
+.votes {display:flex;gap:6px;margin:22px 0 16px}
+.votes i {flex:1;height:9px;background:#42605b;border-radius:6px}
+.votes .left {background:#f2bd73}.votes .stayed {background:#78d8b5}
+
+@media(max-width:1000px){
+.stMainBlockContainer{padding:18px 3% 30px}
+.stApp [data-testid=stHorizontalBlock]{gap:14px}
+.stNumberInput button{width:25px;min-width:25px}
+.stSelectbox [data-baseweb=select]>div>div{padding-left:8px;padding-right:2px}
+.stSelectbox [data-baseweb=select] div{font-size:14px}
+.readout strong{font-size:21px}
+}
+@media(max-width:640px){
+.stMainBlockContainer{padding:16px 4%}
+.stRadio label p{font-size:clamp(11px,3.3vw,14px)}
+.forecast img{max-height:170px;object-fit:cover}
+.stApp [data-testid=stVerticalBlock]{gap:12px}
+}
+.st-key-dark_mode label[data-baseweb=checkbox] {
+  position:relative;display:flex;align-items:center;width:76px;height:46px;
+  padding:0;margin:0;border-radius:9px;border:1px solid var(--line);
+  background:var(--tint);cursor:pointer;
+}
+.st-key-dark_mode label[data-baseweb=checkbox]>div {display:none}
+.st-key-dark_mode label[data-baseweb=checkbox]::after {
+  content:"";position:absolute;left:5px;top:5px;width:34px;height:34px;
+  border-radius:5px;box-shadow:0 1px 3px #0b231f20;
+  background:#006450 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fffefa' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5'/%3E%3C/svg%3E") center/20px no-repeat;
+  transition:transform .18s ease;pointer-events:none;
+}
+.st-key-dark_mode label[data-baseweb=checkbox]:has(input:checked)::after {
+  transform:translateX(30px);
+  background:#dabe85 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23102f2c' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z'/%3E%3C/svg%3E") center/20px no-repeat;
+}
+.st-key-dark_mode label[data-baseweb=checkbox]:hover {border-color:var(--accent)}
+.st-key-dark_mode label:has(input:focus-visible) {outline:2px solid var(--accent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.st-key-dark_mode label::after {transition:none!important}}
+.stButton button[kind=primary] {background:light-dark(#006450,#98d8bf);color:light-dark(white,#102f2c)}
+.stButton button[kind=primary]:hover {background:light-dark(#004c3f,#b2ead4)}
+.readout>div:first-child {color:#efd099}

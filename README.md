@@ -1,6 +1,6 @@
 # Signal Three | Customer churn predictor
 
-Streamlit demo for the Iranian Churn project. Open the app, choose a profile, edit any of the 12 inputs and press **Predict**. Profile A predicts stay (0/5 neighbors churned). Profile B predicts churn (5/5). Votes are not calibrated probabilities.
+Streamlit demo for the Iranian Churn project. Open the app, choose a profile, edit any of the 12 inputs and press **Predict**. Frequent caller predicts stay (0/5 neighbors churned). Low usage predicts churn (5/5). Votes are not calibrated probabilities. Choose Custom to start with blank inputs. The app opens in dark mode and the top-right switch changes themes.
 
 ## Run locally
 
